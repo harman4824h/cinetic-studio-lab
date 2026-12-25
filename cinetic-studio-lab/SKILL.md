@@ -217,6 +217,69 @@ Rules: hook first, sponsor links with tracking params, community link, "What we 
 - Dark background with bright accent (coral/orange `#D97757` or yellow)
 - No more than 2 visual elements competing for attention
 
+## Visual DNA (exact layout — observed from reference videos)
+
+Every frame follows this exact layout. Deviate and it no longer matches.
+
+### Frame chrome (always present)
+- **Top-left (fixed):** small red square icon (≈ `#ff443b`, 14×14 px) + text `AI LABS` in small tracked-out uppercase sans-serif, white/light-gray. This is the brand mark; it appears on every frame.
+- **Upper-right:** pixel-art crab mascot in coral `#D97757`, ~120×120 px. Always present.
+- **Background:** solid near-black `#0A0A0A` to `#0e0e0e`.
+
+### Header block (per scene)
+- Below the brand mark: a **badge pill** — rounded rectangle, thin coral border, dark fill, containing a 2-digit number (`01`, `02`, …) in coral text. This is the scene/step number.
+- Below the badge: a **large heading** in bold white sans-serif (≈ 64–72 px), one line. This names the concept (e.g., "Python basics", "Data structures", "Classes").
+
+### Code window (when showing code)
+- Dark card (`#161618` to `#1E1E22`) with rounded corners (12–16 px) and thin border (`#2E2E34`).
+- **Title bar:** three macOS traffic-light dots (red `#ff5f57`, yellow `#febc2e`, green `#28c840`) on the left; filename centered in monospace (e.g., `welcome.py`, `app.py`, `llm_client.py`).
+- **Body:** code in JetBrains Mono, syntax highlighted (keywords coral, strings green, comments muted gray). Typed character-by-character with a blinking cursor.
+- Optional companion terminal box below: dark card with `$` prompt and output.
+
+### Data / concept cards (when showing lists or structures)
+- Dark card (`#1E1E22`) with rounded corners and thin border.
+- **Subheader:** `NAME · ATTRIBUTE` — name in white, separator dot, attribute in a color (coral for mutable, blue for fixed, yellow for unique, green for pass).
+- **Value:** code in monospace, centered or left.
+- **Description:** small muted-gray monospace text below.
+
+### Flow / diagram cards
+- Dark card with a colored vertical line on the left edge (blue, coral, or green) to indicate category.
+- Label in small uppercase coral text at top (e.g., "YOUR MODEL IS AN API").
+- Items stacked vertically.
+
+### Bottom pills (optional, for tags/CTAs)
+- Rounded pills, dark gray bg (`#1f242d`), white text, 14–16 px. Some have thin coral outline with coral text.
+- Arranged horizontally at the bottom of the content area.
+
+### Typography scale
+- Brand mark: 14–16 px, tracked-out uppercase.
+- Badge number: 18–20 px.
+- Scene heading: 64–72 px, bold.
+- Card subheader: 18–20 px, uppercase, tracked.
+- Code: 20–24 px, JetBrains Mono.
+- Description: 16–18 px, muted gray.
+- Bottom pills: 14–16 px.
+
+### Color roles (strict)
+- `#0A0A0A` — canvas background
+- `#1E1E22` / `#161618` — card backgrounds
+- `#2E2E34` — borders
+- `#F2F2F2` — primary text (headings, code)
+- `#8A8A92` / muted gray — secondary text
+- `#D97757` — coral accent (brand, highlights, key terms, CTAs, mutable)
+- `#3B82F6` — blue (fixed, links)
+- `#22C55E` — green (pass, success, strings)
+- `#F59E0B` — yellow (unique, warnings)
+- `#EF4444` — red (errors, traffic light)
+
+### Motion rules for this layout
+- Cards slide in from bottom with ease-out, 0.4–0.6 s.
+- Code types in character by character at ~40 ms/char.
+- Traffic-light dots appear with the card.
+- Badge pill scales in (0.8 → 1.0) with the heading.
+- Crab mascot has subtle idle bob (±3 px, 2 s cycle).
+- No static frame >2 s; introduce a new visual state every 2–3.5 s.
+
 ## Motion / visual treatment (cinetic-studio base)
 
 Inherit all of `cinetic-studio` for motion craft, plus these AI LABS overrides:
