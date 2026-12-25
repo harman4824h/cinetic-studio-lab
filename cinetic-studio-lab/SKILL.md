@@ -1,6 +1,6 @@
 ---
 name: cinetic-studio-lab
-description: Replicate the AI LABS (youtube.com/@AILABS-393) creation style 100% — titles, structure, pacing, description, chapters, hashtags, sponsor integration, community engagement, and motion-graphics treatment. Use this skill whenever the user wants a video, short, reel, post, or content piece that matches AI LABS' output, even if they do not name the channel. Trigger on requests like "make it like AI LABS", "AILABS style", "cinetic-studio-lab", "replicate AI LABS", "match their creation", or any brief that names the channel, its playlists (AI Design, Claude Code, 10X Coding Tools, AI tools, Code Workflows, Cursor Guides), or its recurring title patterns. Treat as the canonical reference for AI LABS-style deliverables.
+description: Replicate the AI LABS (youtube.com/@AILABS-393) creation style 100% — titles, structure, pacing, description, chapters, hashtags, sponsor integration, community engagement, and motion-graphics treatment. Supports single-prompt full-playlist generation: give one topic word and get a complete multi-video course. Use this skill whenever the user wants a video, short, reel, post, or content piece that matches AI LABS' output, even if they do not name the channel. Trigger on requests like "make it like AI LABS", "AILABS style", "cinetic-studio-lab", "replicate AI LABS", "match their creation", or any brief that names the channel, its playlists (AI Design, Claude Code, 10X Coding Tools, AI tools, Code Workflows, Cursor Guides), or its recurring title patterns. Treat as the canonical reference for AI LABS-style deliverables.
 ---
 
 # Cinetic Studio Lab — AI LABS Replication Skill
@@ -19,6 +19,92 @@ This skill reproduces the creation output of the YouTube channel **AI LABS** (`@
 - **Sponsors observed:** Wispr Flow, Autometa, Brilliant, Mobbin, Hedra, Siemens (Knowledge Hub)
 - **Cadence:** 1–2 videos per week, sometimes daily; 211 videos total
 - **Subscribers:** ~126K–188K (growing)
+
+## Single-prompt playlist generation (core feature)
+
+When the user gives **one word or phrase** (e.g. "become AI-engineer", "Claude Code", "RAG"), do not make one video. Make a **full playlist** of 5–12 videos that takes a beginner to expert on that topic, in the AI LABS style, end to end.
+
+### Step 1 — Expand the topic into a curriculum
+
+Break the topic into a learning path with 5–12 modules. Each module = one long-form video (10–16 min) + 3 Shorts.
+
+Example for "become AI-engineer":
+1. What an AI engineer actually does (and doesn't do)
+2. Python for AI — the only parts you need
+3. Math for AI — linear algebra, calculus, probability (visual)
+4. Machine learning basics — train your first model
+5. Neural networks from scratch
+6. Deep learning with PyTorch
+7. NLP & LLMs — how language models work
+8. RAG — build a retrieval system
+9. Agents & tool use — build an AI agent
+10. MLOps — deploy & monitor models
+11. Portfolio project — ship one real thing
+12. Interview prep & career path
+
+### Step 2 — Name the playlist
+
+Format: `[Topic] — Full Course` or `[Topic] — [N] Video Series`. Create the playlist on YouTube if it does not exist.
+
+### Step 3 — For each module, generate the full deliverable set
+
+For **every** module, produce all of these in one pass:
+
+1. **Long-form video** (10–16 min, 1920×1080, 60 fps) following the 7-part structure.
+2. **Title** matching one of the 5 title patterns, 60–75 chars, title case.
+3. **Description** following the exact template (hook, sponsor, community link, "What we cover", chapters, hashtags).
+4. **Chapters** with timestamps, one per Step.
+5. **Thumbnail** 1280×720, <2 MB, high contrast, 3–5 words.
+6. **3 Shorts** (15–60 s each, vertical 1080×1920) with own hooks, covers, captions.
+7. **Instagram Reels** cross-post for each Short (raw `#` hashtags).
+8. **Community poll** for the module.
+9. **Pinned comment** with resource links.
+
+### Step 4 — Playlist-level assets
+
+- Playlist title + description (2–3 sentences).
+- Playlist thumbnail (1280×720).
+- Intro video (module 1) is the playlist trailer.
+- Order modules by difficulty (beginner → advanced).
+
+### Step 5 — Publish in order
+
+Publish module 1 first, then 2, 3, … in sequence (1–2 per week cadence). Add each new video to the playlist. Update the playlist description with the latest module link.
+
+### Step 6 — Cross-platform
+
+- YouTube: long-form + Shorts playlist.
+- Instagram: Reels for each Short.
+- Community posts: one poll per module.
+- Newsletter (theroundup.so): one email per module.
+
+### Rule: never ask "which module?"
+
+If the user gives one word, generate the **entire playlist** in one response. Do not ask for clarification. Pick the curriculum yourself based on the topic. Only ask if the topic is genuinely ambiguous (e.g. "AI" alone → ask "AI engineering, AI design, or AI tools?").
+
+### Output format for a single-prompt playlist
+
+Return a structured plan:
+
+```
+PLAYLIST: [Topic] — Full Course
+MODULES: [N]
+
+--- Module 1: [Title] ---
+Title: [title]
+Description: [description]
+Chapters: [chapters]
+Thumbnail: [thumbnail text]
+Shorts: [3 short titles]
+Community poll: [poll question]
+
+--- Module 2: [Title] ---
+...
+
+PLAYLIST DESCRIPTION: [text]
+PLAYLIST THUMBNAIL: [text]
+PUBLISH ORDER: Module 1 → 2 → ... → N (1–2/week)
+```
 
 ## Video format spec
 
@@ -179,6 +265,9 @@ Create playlist if it does not exist. Every video belongs to at least one.
 
 ## Deliverable checklist (verify before declaring done)
 
+- [ ] Single-prompt playlist: 5–12 modules generated from one topic word
+- [ ] Playlist title, description, thumbnail, and publish order defined
+- [ ] Each module has long-form + 3 Shorts + Reels + poll + pinned comment
 - [ ] Title matches one of the 5 patterns, 60–75 chars, title case
 - [ ] Description follows exact template (hook, sponsor, community, "What we cover", chapters, hashtags)
 - [ ] Chapters present with timestamps, one per Step
